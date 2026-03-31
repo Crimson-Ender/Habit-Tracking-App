@@ -1,0 +1,40 @@
+@startuml
+|App Class|
+start
+:createProfile();
+|Profile Class|
+:setUsername();
+:validateUsername();
+
+if() is (valid) then
+:setPassword();
+
+else(invalid)
+:display error message;
+kill
+endif
+
+:validatePassword();
+if() is (valid) then
+:encryptPassword();
+
+else(invalid)
+:display error message;
+kill
+endif
+
+:setEmailAddress();
+:prompt user to enableNotifications();
+if() is (yes) then
+:enable notifications;
+else(no)
+:disable notifications;
+endif
+
+:generateUserID();
+|App Class|
+:Return profile;
+:Save profile;
+
+stop
+@enduml

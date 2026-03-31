@@ -1,0 +1,28 @@
+@startuml
+
+class Goal {
+    - string goalType
+    - int goalID
+    - int target
+    - int streakHolded
+    - bool remindMe
+    - list history
+    - date start_date
+    - date end_date
+    
+    + Goal(string goalType, int target, bool remindMe, date end_date)
+    + void setGoal()
+    + bool checkGoal()
+    + void toggleReminder()
+    + void deleteGoal()
+    + void editGoal()
+    + void loadFromJSON(string path)
+    + void saveToJSON(string path)
+}
+
+Habit "1" -- "*" Goal : sets
+Challenge "1" -- "1" Goal : generates
+Goal "1" -- "1" Streak : tracks
+Goal "1" -- "*" Notification : triggers
+
+@enduml

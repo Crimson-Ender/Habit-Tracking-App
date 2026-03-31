@@ -1,0 +1,16 @@
+@startuml
+
+class BloomFilter {
+    + arraySize: int
+    + bitArray: bitarray
+
+    + __init__(self.arraySize: int, self.bitArray: bitarray): void
+    +__str__(): str
+
+    - _hash(word: str): str
+    + addWord(word: str): void
+    + checkWord(word: str): bool
+}
+
+"Profile" "1..*"-r-> BloomFilter: "uses"
+@enduml

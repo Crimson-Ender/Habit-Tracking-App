@@ -1,0 +1,16 @@
+@startuml
+
+
+class Notif{
+  - title : str
+  - body : str
+  - app_name : str
+  - icon : str
+  - fire_time : int
+
+  + __init__(self) : void
+  + send() : void
+  
+}
+
+@enduml

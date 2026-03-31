@@ -1,0 +1,40 @@
+@startuml
+
+class Challenge {
+    - challGoalName: String
+    - challGoalFreq: String
+    - challGoalUser: Profile
+    - challGoalShared: Boolean
+    - challGoalStreak: int
+    - challGoalRemind: Boolean
+    - userChallenge: Goal
+    - userHabits: Habit
+    - userChallenges: List<Goal>
+    + generateChallenges(): List<Goal>
+    + randomChallenge(): Goal
+    + getChallenge(): Goal
+}
+
+class Profile {
+    
+}
+
+class Habit {
+    
+}
+
+class Goal {
+  
+}
+
+class Achievement {
+   
+}
+
+' Associations
+Challenge "1" *-- "many" Goal : contains
+Challenge "1" o-- "1" Profile : assigned_to
+Challenge "1" o-- "1" Habit : based_on
+Challenge "1" -- "1" Achievement : determines
+
+@enduml

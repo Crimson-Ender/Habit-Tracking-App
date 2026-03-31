@@ -1,0 +1,39 @@
+
+@startuml
+ 
+actor User as PrimaryActor
+frame "Habit and Goal Sharing" as HabitSharing {
+    usecase "Share Progress" as UC_Share
+    usecase "View Milestones" as UC_News
+    usecase "Toggle Consent" as UC_Consent
+    usecase "Secure Data" as UC_Secure
+    usecase "Verify Consent" as UC_Verify
+    usecase "Customize Sharing" as UC_Customize
+    usecase "Invite Friends" as UC_Invite
+}
+ 
+note top of PrimaryActor
+    User Story: As a user, I want to share and customize
+                my habit and goal progress with others
+                so that we can motivate each other and
+                maintain control over privacy.
+end note
+ 
+' PrimaryActor --> UC_Share : "1..*"
+PrimaryActor --> UC_News : "0..1"
+PrimaryActor --> UC_Consent : "1..1"
+' PrimaryActor --> UC_Secure : "1..1"
+' PrimaryActor --> UC_Verify : "1..1"
+' PrimaryActor --> UC_Customize : "0..*"
+' PrimaryActor --> UC_Invite : "0..*"
+ 
+UC_Share --> UC_Customize : <<include>>
+UC_Share --> UC_Verify : <<include>>
+UC_Share --> UC_Secure : <<include>>
+UC_Share <-- UC_Invite : <<extend>>
+UC_News <-- UC_Share : <<extend>>
+' UC_Customize --> UC_Verify : <<include>>
+ 
+@enduml
+ 
+ 

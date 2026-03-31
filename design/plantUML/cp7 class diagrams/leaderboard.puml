@@ -1,0 +1,40 @@
+@startuml
+
+' class Profile{
+
+' }
+
+class Leaderboard{
+    {static} + DEFAULT_DATABASE: string
+    + userRanks: dict
+    - __init__(self) : Habit
+    + isValidHabitName(name, existingHabits) : bool
+    + editHabit(self, existingHabits) : void
+    + getName(self) : habitName
+    + getDescription(self) : description
+    + getFrequency(self) : frequency
+    + getStartDate(self) : startDate
+    + getEndDate(self) : endDate
+    + promptEndDate(self) : void
+    + setEndDate(self) : void
+    + getUserId(self) : userID
+    + getSharedStatus(self) : bool
+    + setSharedStatus(self) : void
+    + viewHabit(self) : void
+    + deleteHabit(self) : void
+    + getGoals(self) : Goal
+} 
+
+class Goal{
+
+}
+
+class Frequency{
+
+}
+
+Profile --> Habit
+Habit --> Goal
+Habit --> Frequency
+
+@enduml

@@ -1,0 +1,14 @@
+@startuml
+|#white|User|
+start
+:sign in;
+:disable notifications;
+|#white|Profile Class|
+if (disabled?) then (yes)
+  :do nothing;
+  stop
+
+else (no)
+:send notification;
+kill
+@enduml

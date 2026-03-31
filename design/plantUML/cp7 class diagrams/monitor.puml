@@ -1,0 +1,18 @@
+@startuml
+
+
+class Monitor{
+  + __init__(self) : void
+  + getNotifs(self) : void
+  + fireNotifs(self) : void
+  + enqueue(self) : void
+  + sleepToNextMin() : void
+  + monitorLoop() : void
+  + loadNotif() : void
+}
+
+Notif <-- Monitor
+Profile ..> Monitor : "monitors activity"
+Monitor "1" -- "*" Challenge : tracks progress
+
+@enduml

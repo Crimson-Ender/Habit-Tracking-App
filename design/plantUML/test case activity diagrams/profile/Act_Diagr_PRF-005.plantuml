@@ -1,0 +1,32 @@
+@startuml
+
+|App|
+start
+:New User;
+
+repeat
+    |Profile|
+    :Set Username;
+    :Validate Username;
+    |Bloom Filter|
+    :Check Word;
+
+    if() then (invalid)
+        |App|
+        :Display Username Error;
+
+
+    else(valid)
+        |Profile|
+        :Continue New User;
+        stop
+
+    endif
+
+    |App|
+repeat while() is (retry) not (quit)
+    :Quit App;
+    stop
+
+
+@enduml

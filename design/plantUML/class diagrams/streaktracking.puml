@@ -1,0 +1,27 @@
+@startuml
+
+actor User as PrimaryActor
+frame "Habit Tracker" as StreakTracker {
+    usecase "Track Current streak" as UC_Streak
+    usecase "Visualize Streak Progress" as UC_Visualize
+    usecase "View Streak history" as UC_History
+    usecase "Celebrate Milestone Streaks" as UC_Milestone
+    usecase "Compare Current Streak with Past Streaks" as UC_Comp
+}
+
+note top of PrimaryActor
+     User Story: As a user, I want to Strak Tracking &
+                Visualization elements, so that I'll be
+                more motivated to use Habit Tracker
+                consistently.
+end note
+
+PrimaryActor --> UC_Streak : "0..*"
+PrimaryActor --> UC_History : "0..1"
+UC_History --> UC_Visualize : <<include>>
+UC_History --> UC_Milestone : <<include>>
+UC_History --> UC_Comp : <<include>>
+UC_Streak --> UC_Milestone : <<include>>
+UC_Visualize --> UC_Comp : <<include>>
+
+@enduml

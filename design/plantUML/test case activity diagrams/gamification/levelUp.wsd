@@ -1,0 +1,34 @@
+@startuml LevelUp
+
+Title Level Up
+
+|App|
+Start
+    :LoginMenu();
+
+if () then (Access Achievments) 
+    |achievment|
+
+    :checkAchievements();
+
+else (Access Challenges)
+
+    |challenge|
+    :getChallenge();
+
+    |profile|
+    :addGoal();
+
+    :CheckGoalAchieved();
+
+endif;
+
+|App|
+:Gain total of 100 XP;
+
+|profileLevel|
+    :caldulateLevel();
+    :Level Up User;
+    
+Stop
+@enduml

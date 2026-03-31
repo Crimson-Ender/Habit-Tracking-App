@@ -1,0 +1,36 @@
+@startuml
+
+actor User as PrimaryActor
+frame "Habit Tracker" as UC_Habit{
+    usecase "Create Habit" as UC_Create
+    usecase "Edit Habit" as UC_Edit
+    usecase "View Habit" as UC_View
+    usecase "Delete Habit" as UC_Delete
+    usecase "Customize Habit" as UC_Custom
+    usecase "Habit Template" as UC_Template
+    usecase "Share Habit" as UC_Share
+
+}
+
+note top of PrimaryActor
+    User Story: As a user, I need
+                to be able to create 
+                and customize habits 
+                so I can keep 
+                track of my goals. 
+end note
+
+PrimaryActor --> UC_Create : "0..1"
+PrimaryActor --> UC_View : "0..1"
+
+UC_Create --> UC_Custom <<include>>
+UC_Create --> UC_Template <<include>>
+UC_Create --> UC_Share <<include>>
+
+UC_View --> UC_Delete <<include>>
+UC_View --> UC_Edit <<include>>
+UC_View --> UC_Share <<include>>
+
+UC_Edit --> UC_Custom <<include>>
+UC_Template --> UC_Custom <<include>>
+@enduml

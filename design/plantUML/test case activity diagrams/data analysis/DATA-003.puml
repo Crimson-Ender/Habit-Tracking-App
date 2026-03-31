@@ -1,0 +1,22 @@
+@startuml
+
+|#white|App|
+start
+:Log In User;
+:View Data Analysis;
+:Select **Heatmaps**;
+|#white|Profile|
+:Get Habits;
+|#white|Data Analysis|
+:Check Habits;
+if () is (at least 1) then 
+:Graph Heatmaps;
+:Display Graph;
+
+else (no habits)
+:Display Error;
+kill
+endif
+stop
+
+@enduml

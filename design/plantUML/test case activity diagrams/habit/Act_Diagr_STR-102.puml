@@ -1,0 +1,20 @@
+@startuml
+|App|
+start
+|App|
+:Request streak history;
+|Profile|
+:Retrieve user profile;
+|Habit|
+:Retrieve associated habits;
+|Streak|
+:Fetch streak data;
+if (Streaks found?) then (Yes)
+    :Process and format streak history;
+else (No)
+    :Return 'No streak history available';
+endif
+|App|
+:Display streak history;
+stop
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+|#white|App|
+start
+:log in;
+:initial habit load from JSON file;
+
+|#white|Habit|
+:loadFromJSON();
+
+if () is (success) then
+:edit/create new habits;
+else (fail)
+:error message;
+kill
+endif
+
+|#white|App|
+:log out;
+|#white|Habit|
+:saveToJSON();
+|#white|App|
+:stop the app;
+stop
+
+@enduml

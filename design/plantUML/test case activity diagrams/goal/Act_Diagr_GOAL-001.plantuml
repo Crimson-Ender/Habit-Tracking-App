@@ -1,0 +1,28 @@
+@startuml
+|App|
+start
+:Select Create Goal;
+
+|App|
+:Select Habit;
+|Profile|
+if() then (existing)
+|Profile|
+:View Habit;
+
+else(new)
+    |Habit|
+    :Create Habit;
+
+|Profile|
+endif
+:Add Goal;
+
+
+|Goal|
+:Set Goal Streak;
+
+|Streak|
+:Record History;
+stop
+@enduml

@@ -1,0 +1,13 @@
+@startuml Leaderboard
+
+Title Leaderboard
+
+|App|
+Start
+    :Login();
+    :AccessLeaderboard();
+|Leaderboard|
+    :generateLeaderboard();
+    :DisplayLeaderboard();
+Stop
+@enduml

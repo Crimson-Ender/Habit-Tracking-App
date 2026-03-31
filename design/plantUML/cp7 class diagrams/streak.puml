@@ -1,0 +1,27 @@
+@startuml
+
+
+class Streak{
+  -currentStreak
+  -streakStartDate
+  -streakLastCompletedDate
+  -userID
+  + __init__(self, userID, streakName, lastCompletedDate) : Streak
+  + viewStreak(self) : void
+  + recordHistory(self) : void
+  + completeStreak(self) : void
+  + missedStreak(self) : void
+  + weeklyProgressGraph(self) : void
+  + monthlyProgressGraph(self) : void
+  + heatmap(self) : void
+  + convertToDictionary(self) : void
+  + saveStreak(self, filename) : void
+  + loadStreak(self, userID, filename) : dict
+  + loadFromJSON(self, filename) : list
+  + saveToJSON(self, data, filename) : void
+}
+
+Habit "1" -- "1" Streak : uses
+Goal "1" -- "1" Streak : tracks
+
+@enduml

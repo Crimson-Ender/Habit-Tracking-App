@@ -1,0 +1,20 @@
+@startuml
+actor User as PrimaryActor
+frame "Data Management" as HabitTracker{
+    usecase "Export Data" as UC_Export
+    usecase "Import Data" as UC_Import
+    usecase "Encrypt" as UC_Encrypt
+    usecase "Validate" as UC_Validate
+
+}
+note top of PrimaryActor
+     User Story: As a user, I want to be able to export my data
+                      and import it back so that my progress can
+                      be saved and restored at any time.
+end note
+
+PrimaryActor --> UC_Export : 0..*
+PrimaryActor --> UC_Import : 0..*
+UC_Export --> UC_Encrypt: <<include>>
+UC_Import --> UC_Validate: <<include>>
+@enduml

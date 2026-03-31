@@ -1,0 +1,65 @@
+@startuml
+
+class Profile {
+    - username: str
+    - userId: int
+    - password: str
+    - database: str
+    - bloomFilter
+    - habitList: list
+    - achievementList: list
+    - profileXp: int
+    - profileLevel: int
+    - unlockedAchievements: list
+    - emailAddress: str
+    - notificationsOn: bool
+    
+    + Profile(bloomFilter, dataBase)
+    + __str__(): str
+    + __del__(): void
+    + validateUsername(): str
+    - _validatePassword(): str
+    - _generateUserId(): void
+    + encryptPassword(): str
+    + setEmailAddress(): str
+    + setNotifPreferences(): bool
+    + createProfile(): dict
+    + convertToDictionary(): dict
+    + storeProfile(filename: str): void
+    + loadProfile(userID: int): dict
+    + viewProfile(): void
+    + editProfile(): void
+    + addHabit(): void
+    + manageHabits(): void
+    + removeHabit(habit): void
+    + addGoal(goal): void
+    + removeGoal(goal): void
+    + unlockAchievement(achievement): void
+    + getUsername(): str
+    + getHabits()
+    + getAchievements(): list
+    + getGoals(): list
+    + getUserID(): int
+    + loadFromJSON(filename: str): list
+    + saveToJSON(data, filename: str): void
+}
+
+class BloomFilter
+class Habit
+class Achievement
+class Goal
+class Notification
+class NotificationQueue
+class Monitor
+class App
+
+Profile *-- BloomFilter : "1"
+Profile *-- Habit: "habitList"
+Profile *-- Achievement: "achievementList"
+Profile o-- Goal: "adds/removes"
+Profile o-- Notification: "manages"
+Profile o-- NotificationQueue: "queues notifications"
+Profile ..> Monitor : "monitors activity"
+App o-- Profile: "contains"
+
+@enduml

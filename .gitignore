@@ -1,0 +1,10 @@
+# Visual Studio Code's metadata
+.vscode
+backend/data/userProfile.json
+
+# Pyhon byte-compiled / optimized files
+__pycache__/
+*.py[cod]
+*$py.class
+
+backend/src/app/app.py

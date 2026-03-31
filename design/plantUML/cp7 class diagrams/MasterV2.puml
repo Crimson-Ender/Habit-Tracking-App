@@ -1,0 +1,276 @@
+@startuml
+
+skinparam ArrowColor #007f00
+
+class HabitTrackerApp {
+    - currentUser: Profile (nullable)
+
+    - __init__() : void
+    +newsSummary() : void
+    +mainMenu() : void
+    +createProfile() : void
+    +loginMenu() : void
+    +loggedInUserMenu() : void
+    +accessLeaderboard() : void
+    +displayUsers() : void
+    +displayCredits() : void
+    +login() : void
+    +forgotUsername() : void
+    +forgotPassword() : void
+    +quitApp() : void
+}
+
+class Profile{
+    + username: str
+    + userId: int
+    + password: str
+    + database: str
+    + bloomFilter : bloomFilter
+    + habitList: list
+    + profileXp: int
+    + profileLevel: int
+    + unlockedAchievements: list
+    + emailAddress: str
+    + notificationsOn: bool
+
+    - __init__(bloomFilter: bloomFilter, dataBase: str) : void
+    - __str__(): str
+    - __del__(): void
+    + validateUsername(): str
+    - _validatePassword(): str
+    - _generateUserId(): void
+    + encryptPassword(): str
+    + setNotifPreferences(): bool
+    + setEmailAddress(): str
+    + getProfileByUsername(username: str) : dict
+    + createProfile(): dict
+    + createProfileProperties() : Profile
+    + convertToDictionary(): dict
+    + storeProfile(filename: str): void
+    + loadProfile(userID: int): dict
+    + viewProfile(): void
+    + editProfile(): void
+    + changePassword(): void
+    + addHabit(): void
+    + manageHabits(): void
+    + removeHabit(habit): void
+    + addGoal(goal : Goal): void
+    + removeGoal(goal: Goal): void
+    + unlockAchievement(achievement: str): void
+    + getUsername(): str
+    + getHabits()
+    + getAchievements(): list
+    + getGoals(): list
+    + getUserID(): int
+    # _calculateLevel(): int
+    + getProfileLevel(): int
+    + loadFromJSON(filename: str): list
+    + saveToJSON(data, filename: str): void
+}
+
+class Habit{
+    - habitName: str
+    - description: str
+    - startDate: dateTime
+    - endDate: dateTime
+    - userID: int
+    - frequency: dict
+    - isShared: bool
+    - goalList: list
+
+    + __init__(name: str,desc: str,user: Profile)
+    + isValidHabitName(name, existingHabits: str) : bool
+    + editHabit(existingHabits: str) : void
+    + convertHabitToDictionary(): dict
+    + getName() : str
+    + getDescription() : str
+    + getFrequency() : dict
+    + getStartDate() : dateTime
+    + getEndDate() : dateTime
+    + promptEndDate() : dateTime
+    + setEndDate() : dateTime
+    + getUserId() : int
+    + getSharedStatus() : bool
+    + setSharedStatus() : bool
+    + viewHabit() : void
+    + shareHabit() : void
+    + getTemplates() : list
+    + createHabit(userID: int): Habit
+}
+
+class BloomFilter{
+    + arraySize: int
+    + bitArray: bitarray
+
+    - __init__(self.arraySize: int): void
+    - __str__(): str
+    - _hash(word: str): str
+    + addWord(word: str): void
+    + checkWord(word: str): bool
+}
+
+class Frequency{
+    + frequency: dict
+
+    - __init__() : void
+    - __selectHourly() : set
+    - __validateTime(time: int, selectedTimes: set) : set
+    - __handleTooManyTimes(seletedTimes: set) : set
+    - __getTimesToRemove(selectedTimes: set) : set
+    - __getTimesToRemove(selectedTimes: set) : set
+    - __selectWeekly() : set
+    - __selectMonthly() : set
+    + setFrequency() : dict
+    + getFrequency() : dict
+    + convertTime(time: int) : int, int
+}
+
+class Goal{
+    + goalStreak = int
+    + remindMe = bool
+    + reminders = []
+
+    - __init__(goalType: str, target: int, remindMe: bool, end_date: dateTime)
+    + setGoalStreak(currentStreak: int): void
+    + checkGoalAchieved(goalStreak: int) : void
+    + void toggleReminder()
+    + void deleteGoal()
+    + void editGoal()
+    + void loadFromJSON(str)
+    + void saveToJSON(str)
+}
+
+class Challenge{
+    + challenges: dict
+    + challGoalName: String
+    + challGoalFreq: dict
+    + challGoalUser: Profile
+    + challGoalShared: Boolean
+    + challGoalStreak: int
+    + challGoalRemind: Boolean
+    + userChallenge: Goal
+    + userHabits: Habit
+    + userChallenges: List<Goal>
+
+    - __init__(currentUser: Profile, userHabits: Habit)
+    + generateChallenges(): List<Goal>
+    + randomChallenge(): Goal
+    + getChallenge(): Goal
+}
+
+class Achievement{
+    +challenges: int
+    +passChallenge: bool
+    +streak: int
+    +passStreak: bool
+    +habits: int
+    +passHabits: bool
+    +goal: int
+    +passGoal: bool
+    +firstPlace: bool
+
+    -__init__(Leaderboard: Leaderboard): void
+    +self.leaderboard: Leaderboard
+    +self.achievements: list
+    +checkAchievements(passChallenge: bool, passStreak: bool, passHabit: bool, passGoal: bool, passFirstPlace: bool): list, int 
+    +getAchievements(challenges: list, streak: int, habits: list, goal: list): list
+}
+
+class Streak{
+  +currentStreak : str
+  +streakStartDate : int
+  +streakLastCompletedDate : dateTime
+  +userID: int
+
+  - __init__(userID: int, streakName: str, lastCompletedDate: dateTime)
+  + viewStreak() : void
+  + recordHistory() : void
+  + completeStreak() : void
+  + missedStreak() : void
+  + weeklyProgressGraph() : void
+  + monthlyProgressGraph() : void
+  + heatmap() : void
+  + convertToDictionary() : dict
+  + saveStreak(filename: str) : void
+  + loadStreak(userID: int, filename: str) : dict
+  + loadFromJSON(filename: str) : list
+  + saveToJSON(data: str, filename: str) : void
+}
+
+class Notif{
+  + title : str
+  + body : str
+  + app_name : str
+  + icon : str
+  + fire_time : int
+
+  + __init__(title: str, body: str, app_name: str, icon:str", fire_time : int, boring_desc: str) : void
+  + send() : void
+}
+
+class Notif_Queue{
+    + self.queue = dict
+
+    - __init__():
+    + add(notification:Notif): void
+    + pop_fire():void
+}
+
+class Monitor{
+  - __init__(self) : void
+  + getNotifs(self) : void
+  + fireNotifs(self) : void
+  + enqueue(self) : void
+
+  + sleepToNextMin() : void
+  + monitorLoop() : void
+  + loadNotif() : void
+}
+
+class Leaderboard{
+    {static} # DEFAULT_DATABASE: string
+
+    - __init__() : void
+    + userRanks: dict
+    # _getProfile() : dict
+    # _determineRank() : dict
+    + displayLeaderboard() : none
+    + getUserRank() : dict
+}
+
+' ------------------------ASSOCIATIONS------------------------
+' Leaderboard
+Leaderboard "1" *-- "1..*" Profile : consists of
+HabitTrackerApp "1" o-- "1" Leaderboard : displays
+Achievement "1..*" <-[dashed]-> "1" Leaderboard : uses
+
+' Frequency
+Habit "1..*" --* "1..3" Frequency : has
+Notif "1..*" *-- "1..*" Frequency : has
+
+' Acheivement
+Profile "0..*"<-[dashed]- "0..*" Achievement : uses
+Achievement "0..*"-[dashed]-> "0..*" Goal : uses
+Achievement "0..*"-[dashed]-> "0..*" Streak : uses
+Achievement "0..*"-[dashed]-> "0..*"Challenge : uses
+
+' Notification
+Notif "0..*"--* "1" Notif_Queue : consists of
+Notif_Queue "0..*"--* "1" Monitor : consists of
+
+' Profile
+Profile "0..*"--o "0..*" Habit : has
+Profile "1..*"-r-> "1" BloomFilter: "uses"
+Profile "1..*" o-- "0..*" Achievement: has
+
+' Habit
+Habit "1" --* "0..1" Streak: tracks 
+Habit "1" --* "0..3" Goal : owns
+Streak "1" --o "0..3" Goal: completes
+
+Goal "0..*"<|-- "0..1"Challenge : is
+
+HabitTrackerApp "1" *-- "1" Profile : manages
+HabitTrackerApp "1" o-- "0..*" Profile : stores
+
+@enduml

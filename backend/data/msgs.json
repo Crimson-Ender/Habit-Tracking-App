@@ -1,0 +1,15 @@
+{
+    "notification":{
+        "reminder":[
+            "{user}, it's time to log your habit {habit}. Don't lose your {streak} {freq_noun} streak!",
+            "You're on fire, {user}! Keep up your {streak}-{freq_noun} by checking off your habit {habit}!",
+            "It's your moment, {user}! Log your habit {habit} and keep your {streak} - {freq_noun} streak!",
+            "Here's your {freq_adverb} reminder to get your {streak}-{freq_noun} back on track!"
+        ],
+        "missed":[
+            "{user}, you missed a reminder and lost your {streak} {freq_noun} for {habit}, but you're not out of the game yet!"
+        ]
+    },
+    "freq_noun":["day", "day", "week", "month"],
+    "freq_adverb":["daily", "daily", "weekly", "monthly"]
+}

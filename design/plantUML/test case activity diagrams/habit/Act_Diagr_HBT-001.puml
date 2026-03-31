@@ -1,0 +1,43 @@
+@startuml
+|#white|App|
+start
+:log in;
+:create new habit;
+
+|#white|Habit|
+:create_habit();
+:prompt user to enter name;
+:validate the name;
+
+if () is (valid) then
+:enter short description;
+else (invallid)
+:display error;
+kill
+endif
+
+:validate the description;
+:enter frequency;
+:validate frequency;
+if () is (valid) then
+:toggle share;
+else (invallid)
+:display error;
+kill
+endif
+
+if () is (yes) then
+:set share bool to True;
+else(no)
+:set share bool to False;
+endif
+
+:enter end date (optional);
+:initialize habit;
+
+|#white|App|
+:return habit;
+:save created habit;
+
+
+@enduml

@@ -1,0 +1,33 @@
+@startuml
+
+class Achievement {
+    
+    -challenges: int
+    -passChallenge: bool 
+    
+    -streak: int
+    -passStreak: bool
+
+    -habits: int
+    -passHabits: bool
+
+    -goal: int
+    -passGoal: bool
+
+    -firstPlace: bool
+
+    +__init__(Leaderboard: Leaderboard): void
+    +self.leaderboard: Leaderboard
+    +self.achievements: list
+    +self.userXP: int
+
+    +checkAchievements(): list, int 
+    +getAchievements(): list
+}
+
+"Profile" "0..*"-r-> Achievement : uses
+Achievement "0..*"--> "Leaderboard" : uses
+Achievement "0..*"-[dashed]-> "Goal" : uses
+Achievement "0..*"-[dashed]-> "Streak" : uses
+Achievement "0..*"-[dashed]-> "Challenge" : uses
+@enduml

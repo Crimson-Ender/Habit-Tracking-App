@@ -1,0 +1,31 @@
+@startuml
+
+actor User as PrimaryActor
+frame "Habit Tracker" as HabitTracker{
+    usecase "Log in" as DATA_log_in
+    usecase "View stats" as DATA_view_stats
+    usecase "Progress Habit" as DATA_Habit
+    usecase "Update user stats" as DATA_update
+    usecase "Change Progress data" as DATA_change_progress
+    usecase "Analyze data" as DATA_analyze
+}
+note top of PrimaryActor
+     User Story: As a user, I want my data to be anazlyzed 
+     so that I can view the consistensy, trends,
+     and important stats about my progress with the app.  
+                 
+end note
+
+' "1..*" insinuated that more than one user can log in at once
+PrimaryActor --> DATA_log_in : "1..*"
+
+DATA_log_in --> DATA_Habit: <<extend>>
+DATA_log_in --> DATA_view_stats: <<extend>>
+
+DATA_update --> DATA_view_stats: <<include>>
+
+DATA_Habit --> DATA_change_progress: <<include>>
+
+DATA_change_progress --> DATA_analyze : <<include>>
+DATA_analyze --> DATA_update : <<include>>
+@enduml

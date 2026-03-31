@@ -1,0 +1,33 @@
+@startuml
+
+actor User as PrimaryActor
+frame "Habit Tracker" as HabitTracker{
+    usecase "Progress Habit" as UC_Habit
+    usecase "Unlock Acheivement" as UC_Acheive
+    usecase "Earn XP" as UC_XP
+    usecase "Enage Challenges" as UC_Challenge
+    usecase "Update Leaderboard" as UC_Leader
+}
+note top of PrimaryActor
+     User Story: As a user, I want 
+                 gamification elements
+                 so that the habit tracker
+                 is engaging.
+end note
+
+PrimaryActor --> UC_Challenge : "0..1"
+PrimaryActor --> UC_Habit : "0..*"
+
+UC_Challenge --> UC_Habit: <<include>>
+
+
+UC_Habit --> UC_XP: <<include>>
+UC_Challenge --> UC_XP: <<include>>
+
+UC_XP --> UC_Leader: <<include>>
+UC_XP --> UC_Acheive: <<include>>
+UC_Challenge --> UC_Acheive: <<include>>
+
+UC_Leader --> UC_Acheive: <<include>>
+
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+|App|
+start
+:Navigate to privacy settings;
+:Check current sharing status;
+if () then (Yes)
+    :Keep current sharing settings;
+else (No)
+    |Profile|
+    :Update privacy settings;
+    |App|
+    :Remove shared progress visibility;
+endif
+
+if (User toggles sharing ON?) then (Yes)
+    |Profile|
+    :Update privacy settings;
+    |App|
+    :Enable progress visibility;
+endif
+
+stop
+@enduml

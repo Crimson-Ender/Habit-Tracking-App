@@ -1,0 +1,45 @@
+@startuml
+
+|App|
+start
+:Load User Information;
+:View Habits;
+
+|Profile|
+:Get Habits;
+
+|App|
+:Select Habit;
+:Select Goal;
+
+|Profile|
+if() is (new) then
+    |Profile|
+    :Add Goal;
+    :Set Goal Streak;
+
+else(existing)
+    :View Goal;
+
+endif
+
+
+|Goal|
+:Update Count;
+:Check Goal Achieved;
+
+if() is (complete) then
+    :Remove Reminder;
+    |App|
+    :Completed Goal;
+
+else(incomplete)
+    |Streak|
+    :View Streak;
+endif
+
+|Goal|
+:Record History;
+
+stop
+@enduml

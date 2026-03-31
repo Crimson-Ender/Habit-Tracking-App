@@ -1,0 +1,22 @@
+@startuml
+Title App Class
+|#white|App Class|
+start
+:user logs in;
+:loadData();
+:validateFile();
+ 
+if () is (yes) then
+:decryptFile();
+ 
+ 
+else (no)
+|#white|App Class|
+:display error;
+kill
+endif
+:read the JSON file;
+:load the data to the User Profile Class attributed;
+:use their profile;
+stop
+@enduml

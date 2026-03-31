@@ -1,0 +1,30 @@
+@startuml
+|App|
+start
+:Check for shared milestone updates;
+if () then (No)
+    :Display default dashboard;
+else (Yes)
+    :Fetch latest shared milestones;
+    |Milestone|
+    :Retrieve relevant milestone data;
+    |App|
+    :Generate milestone summary;
+    :Display summary;
+endif
+
+if (User refreshes summary?) then (Yes)
+
+    :Fetch latest shared milestones;
+    |Milestone|
+    :Retrieve milestone data;
+    |App|
+    :Update summary display;
+endif
+
+if (User dismisses summary?) then (Yes)
+    :Hide milestone summary;
+endif
+
+stop
+@enduml

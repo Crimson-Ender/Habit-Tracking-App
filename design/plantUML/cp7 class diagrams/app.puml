@@ -1,0 +1,23 @@
+@startuml
+class HabitTrackerApp {
+    - currentUser: Profile (nullable)
+    +newsSummary() : void
+    +mainMenu() : void
+    +createProfile() : void
+    +loginMenu() : void
+    +loggedInUserMenu() : void
+    +accessLeaderboard() : void
+    +displayUsers() : void
+    +displayCredits() : void
+    +login() : void
+    +forgotUsername() : void
+    +forgotPassword() : void
+    +quitApp() : void
+
+}
+
+HabitTrackerApp --> Profile
+HabitTrackerApp --> Habit
+
+@enduml
+

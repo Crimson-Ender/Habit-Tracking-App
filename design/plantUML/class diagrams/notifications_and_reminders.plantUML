@@ -1,0 +1,28 @@
+@startuml Notifications
+
+User as u
+
+left to right direction
+
+package Launcher{
+    (Hold in background) as (bg)
+    (Start App) as sa
+}
+
+package StatusIcon{
+    (Show Context Menu) as sisc
+    (Open App) as sioa
+    (Quit) as sisd
+}
+
+package Monitor{
+    (Check notifications) as mcn
+}   
+
+u -> sa
+u-> sisc
+sisc -> sioa
+sisc -> sisd
+bg-> mcn
+
+@enduml

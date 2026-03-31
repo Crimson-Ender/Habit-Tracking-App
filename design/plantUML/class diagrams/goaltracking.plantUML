@@ -1,0 +1,38 @@
+@startuml
+
+actor User as PrimaryActor
+frame "Goal Tracking System" as GoalSystem {
+    usecase "Set and manage goals" as UC_SetGoals
+    usecase "Track daily progress" as UC_TrackDaily
+    usecase "Track weekly progress" as UC_TrackWeekly
+    usecase "Track monthly progress" as UC_TrackMonthly
+    usecase "Store goal data" as UC_StoreData
+    usecase "Tie data to user profile" as UC_TieProfile
+    usecase "Visualize progress" as UC_Visualize
+    usecase "Maintain goal history" as UC_History
+}
+
+note top of PrimaryActor
+    User Story: As a user, I want to
+    set goals and track progress
+    so that I can improve my habits
+    and achieve milestones.
+end note
+
+PrimaryActor --> UC_SetGoals : "0..*"
+PrimaryActor --> UC_TrackDaily : "0..*"
+PrimaryActor --> UC_TrackWeekly : "0..*"
+PrimaryActor --> UC_TrackMonthly : "0..*"
+
+UC_SetGoals --> UC_StoreData : <<include>>
+UC_SetGoals --> UC_TieProfile : <<include>>
+UC_SetGoals --> UC_History : <<include>>
+
+UC_TrackDaily --> UC_Visualize : <<include>>
+UC_TrackWeekly --> UC_Visualize : <<include>>
+UC_TrackMonthly --> UC_Visualize : <<include>>
+
+UC_StoreData --> UC_TieProfile : <<include>>
+UC_History --> UC_TieProfile : <<include>>
+
+@enduml

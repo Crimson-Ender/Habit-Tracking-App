@@ -1,0 +1,76 @@
+@startuml
+class App{
+    + startApp()
+    + saveData()
+    + loadData()
+
+}
+
+class UserProfile {
+    + String username
+    + String password
+    + String email
+    + Int userID
+    + Int xp
+}
+
+class Habit {
+    + String habitName
+    + Int frequency
+    + Date startDate
+    + Date endDate
+    + Int userID
+    + boolean isShared
+}
+
+class Notification {
+    + String message
+    + String type
+    + Date notificationDate
+}
+
+class Streak {
+    + Int currentStreak
+    + Date streakStartDate
+    + Date lastCompletedDate
+}
+
+class Goal {
+    + String habitName
+    + Int goalStreak
+    + boolean remindMe
+    + List<Obj> reminders
+}
+
+class Achievement {
+    + String name
+    + String description
+    + int xpReward
+    + boolean isUnlocked
+    + condition
+}
+
+class Challenge {
+    + String challengeName
+    + String description
+}
+
+UserProfile --> Habit : "0..*"
+' UserProfile --> Streak : "0..*"
+' UserProfile --> Notification : "0..*"
+' UserProfile --> Goal : "0..*"
+' UserProfile --> Achievement : "0..*"
+' UserProfile --> Challenge : "0..*"
+
+' Habit --> Streak : <<include>>
+Habit --> Goal : <<inherits>>
+Challenge --> Achievement: <<include>>
+Streak --> Achievement: <<include>>
+Goal --> Challenge: <<extend>>
+Goal--> Notification: <<extend>>
+Streak --> Notification: <<extend>>
+Goal --> Streak: <<include>>
+App --> UserProfile : <<include>>
+Goal --> Achievement : <<include>>
+
+@enduml

@@ -1,0 +1,34 @@
+@startuml
+
+skinparam ArrowColor #007f00
+
+class Frequency{
+    + frequency: dict
+    - __init__() : void
+    - __selectHourly() : set
+    - __validateTime(time: int, selectedTimes: set) : set
+    - __handleTooManyTimes(seletedTimes: set) : set
+    - __getTimesToRemove(selectedTimes: set) : set
+    - __getTimesToRemove(selectedTimes: set) : set
+    - __selectWeekly() : set
+    - __selectMonthly() : set
+    + setFrequency() : dict
+    + getFrequency() : dict
+    + convertTime(time: int) : int, int
+}
+
+class Habit{
+    - frequency
+    + editHabit(self, existingHabits) : void
+    + getFrequency(self) : frequency
+}
+
+class Notif{
+  - fire_time : int
+}
+
+Habit "1..*" o-- "1..3" Frequency : has
+Notif "1..*" *-- "1..*" Frequency : consists of
+
+
+@enduml

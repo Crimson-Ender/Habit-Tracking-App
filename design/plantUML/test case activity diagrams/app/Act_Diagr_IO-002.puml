@@ -1,0 +1,26 @@
+@startuml
+|User|
+|App Class|
+|Profile Class|
+|App Class|
+start
+:User wants to save profile to a file;
+:Validates output file;
+
+if () is (invalid) then
+|App Class|
+:display error message;
+kill
+else (valid)
+|Profile Class|
+:fetch user data from currently signed in profile;
+endif
+|App Class|
+:wrtieData();
+
+|User|
+:User is able to view encrypted JSON file on their system;
+stop
+
+
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+
+|#white|App|
+start
+:Log In User;
+:View Data Analysis;
+:Select **Compare Habits**;
+|#white|Profile|
+:Get Habits;
+|#white|Data Analysis|
+:Check Habits;
+if () is (2 or more) then 
+:Sort Habits;
+:Graph Habits;
+:Display Graph;
+
+else (less than 2)
+:Display Error;
+kill
+endif
+stop
+
+@enduml

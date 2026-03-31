@@ -1,0 +1,13 @@
+|#white|User|
+start
+:sign in;
+|#white|Habit Class|
+:set notification frequency;
+|#white|Notification Class|
+:get the notification frequency;
+|#white|User|
+:keep the app open;
+|#white|Notification Class|
+:send the reminder;
+stop
+@enduml
